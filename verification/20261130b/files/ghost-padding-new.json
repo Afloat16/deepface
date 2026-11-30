@@ -1,0 +1,69 @@
+{
+  "repository": "serengil/deepface",
+  "category": "Latest verified top-30 contributor positions",
+  "title": "perf: fold GhostFaceNet padding into stride-one convolutions",
+  "branch": "perf/ghostfacenet-native-padding-20261130b",
+  "source_sha": "da588c31f79b48974f5d18da2ecb8541dc9bc154",
+  "source_tree": "3aa81667b00df552d1a9b1f0b629ced3356c57fe",
+  "base_branch": "master",
+  "base_sha": "8cec026045be164e14b510c55c1264e743dc4999",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "open_author_prs": 9,
+  "cap": 20,
+  "reserved_this_round": 1,
+  "source_url": "https://github.com/Afloat16/deepface/commit/da588c31f79b48974f5d18da2ecb8541dc9bc154",
+  "compare_url": "https://github.com/serengil/deepface/compare/master...Afloat16:deepface:perf/ghostfacenet-native-padding-20261130b",
+  "pr_created": false,
+  "pr_error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+  "merged": false,
+  "core_benefit": "Move symmetric odd-kernel stride-one SAME padding into Conv2d to avoid 66 padded feature-map allocations per GhostFaceNet forward, preserving pretrained parameters and outputs.",
+  "tests": {
+    "regression": {
+      "passed": 44,
+      "baseline_passed": 44
+    },
+    "pylint": "Python 3.10.22 / pylint 2.15.10; full source 10.00/10",
+    "mypy": "Python 3.10.22 / mypy 1.14.1; 145 source files, no issues",
+    "format": "Black 24.10.0 and git diff --check pass",
+    "pretrained_public_api": {
+      "checkpoint_sha256": "2cf25bf022145a9b7682c7b337f07b27356b6cd6b68cb54a487912600131d04b",
+      "fresh_pairs": 5,
+      "warmups": 2,
+      "repeats": 7,
+      "affinity": [
+        8
+      ],
+      "torch_threads": 1,
+      "batch_sizes": [
+        1,
+        8
+      ],
+      "calls": [
+        "client.forward",
+        "DeepFace.represent"
+      ],
+      "all_embeddings_and_public_result_fields_identical": true,
+      "inputs_unchanged": true,
+      "summary_file": "numeric_new/ghost-padding-summary.json",
+      "script": "numeric_new/benchmark_ghost_padding.py"
+    },
+    "limitations": [
+      "CPU only; CUDA and ONNX export not tested",
+      "Original all-model test suite not run",
+      "Memory result is cumulative padding allocation, not peak RSS or total model allocation",
+      "Performance tests also pass on baseline; no functional baseline failure claimed"
+    ]
+  },
+  "files": [
+    "deepface/models/facial_recognition/pytorch/GhostFaceNet.py",
+    "tests/unit/test_ghostfacenet_padding.py"
+  ],
+  "policy": "No forced attribution or author-open limit found. PR uses the repository template's Tickets / What has been done / How to test sections.",
+  "dedup_file": "numeric_new/ghost-padding-dedup.json",
+  "body_file": "numeric_new/ghost-padding-pr-body.md",
+  "prefill_url": "https://github.com/serengil/deepface/compare/master...Afloat16:deepface:perf/ghostfacenet-native-padding-20261130b?expand=1&title=perf%3A%20fold%20GhostFaceNet%20padding%20into%20stride-one%20convolutions&body=%23%23%20Tickets%0A%0ASelf-contained%20GhostFaceNet%20inference%20performance%20improvement.%0A%0A%23%23%20What%20has%20been%20done%0A%0AThe%20PyTorch%20GhostFaceNet%20applies%20%60F.pad%60%20before%20every%20SAME%20convolution%2C%20including%201x1%20convolutions%20whose%20padding%20is%20all%20zero.%20One%20normal%20forward%20pass%20performs%2074%20explicit%20padding%20operations%2C%20repeatedly%20allocating%20and%20copying%20feature%20maps.%0A%0AFor%20odd%20kernels%20with%20stride%20one%2C%20TensorFlow%20SAME%20padding%20is%20symmetric%20for%20every%20input%20size.%20Pass%20that%20padding%20to%20%60nn.Conv2d%60%20itself%20and%20omit%20the%20separate%20padding%20operation.%20This%20also%20removes%20the%20zero-padding%20copies%20before%201x1%20convolutions.%20The%20existing%20explicit%20calculation%20remains%20for%20strided%20and%20even-kernel%20convolutions%3B%20%60pad_same%3DFalse%60%20keeps%20its%20unpadded%20behavior.%0A%0AThe%20official%20checkpoint%20still%20loads%20unchanged.%20Parameter%20names%2C%20tensor%20shapes%2C%20predictions%2C%20and%20the%20public%20API%20are%20preserved.%0A%0A%23%23%20How%20to%20test%0A%0ABase%3A%20%608cec026045be164e14b510c55c1264e743dc4999%60.%0A%0A%60%60%60sh%0ADEEPFACE_BACKEND_ENGINE%3Dpytorch%20python%20-m%20pytest%20-q%20tests%2Funit%2Ftest_ghostfacenet_padding.py%0Amake%20lint%0A%60%60%60%0A%0A-%20**44%20passed**%20on%20Python%203.12.14%20%2F%20Torch%202.6.0%2Bcpu.%20These%20compare%20against%20explicit%20TensorFlow-style%20SAME%20padding%20for%20odd%2Feven%20kernels%2C%20strides%201%2F2%2C%20rectangular%20inputs%2C%20standard%2Fdepthwise%20convolutions%2C%20optional%20activations%2C%20and%20disabled%20padding.%20Training%20checks%20cover%20input%20and%20parameter%20gradients%20plus%20BatchNorm%20state.%0A-%20These%20compatibility%20controls%20also%20pass%20on%20the%20baseline%3B%20the%20improvement%20concerns%20inference%20work%20and%20allocation%2C%20not%20a%20baseline%20output%20failure.%0A-%20Pylint%202.15.10%3A%20**10.00%2F10**%20for%20the%20complete%20%60deepface%2F%60%20tree%20on%20Python%203.10.22%2C%20matching%20the%20CI%20Python%20minor%20version.%0A-%20MyPy%201.14.1%3A%20**145%20source%20files%20passed**%20on%20Python%203.10.22.%0A-%20New-test%20Black%20formatting%20and%20%60git%20diff%20--check%60%20pass.%0A-%20The%20pretrained%20client%20and%20public%20%60DeepFace.represent()%60%20were%20exercised%20in%20five%20fresh%20baseline%2Fcandidate%20process%20pairs.%20Every%20returned%20embedding%20and%20public%20result%20field%20is%20exactly%20identical%2C%20and%20input%20arrays%20remain%20unchanged.%0A%0AThe%20original%20full%20unit%20suite%2C%20other%20recognition%20models%2C%20CUDA%2C%20and%20ONNX%20export%20were%20not%20run%20for%20this%20focused%20change.%0A%0A%23%23%20Pretrained%20public-call%20measurements%0A%0AThe%20probe%20loads%20the%20released%20%60ghostfacenet_v1.pth%60%20checkpoint%20and%20uses%20the%20project's%20%60tests%2Funit%2Fdataset%2Fimg1.jpg%60%20through%20%60img8.jpg%60%2C%20resized%20to%20112x112%20BGR%20inputs.%20The%20checkpoint%20SHA-256%20is%20%602cf25bf022145a9b7682c7b337f07b27356b6cd6b68cb54a487912600131d04b%60.%0A%0AThe%20timed%20paths%20are%20the%20pretrained%20client's%20%60forward()%60%20and%20the%20full%20public%20call%3A%0A%0A%60%60%60python%0ADeepFace.represent(%0A%20%20%20%20images%2C%0A%20%20%20%20model_name%3D%22GhostFaceNet%22%2C%0A%20%20%20%20detector_backend%3D%22skip%22%2C%0A)%0A%60%60%60%0A%0AModel%20loading%20and%20image-file%20decoding%20are%20outside%20the%20measured%20interval.%20The%20public%20call%20includes%20its%20normal%20image%20preprocessing%2C%20batch%20construction%2C%20model%20inference%2C%20and%20result%20assembly.%0A%0AEnvironment%3A%20Linux%20x86-64%2C%20Python%203.12.14%2C%20Torch%202.6.0%2Bcpu%2C%20NumPy%201.26.4%2C%20OpenCV%204.11.0.%20Each%20process%20is%20pinned%20to%20CPU%208%2C%20with%20one%20Torch%20intra-op%20and%20one%20inter-op%20thread.%20Each%20case%20uses%20two%20warmups%20and%20seven%20measured%20calls.%20The%20table%20reports%20the%20median%20of%20per-process%20medians%20over%20five%20fresh%20baseline%2Fcandidate%20pairs%2C%20alternating%20their%20order.%20Wall-clock%20and%20thread%20CPU%20times%20were%20both%20recorded.%0A%0AWall-clock%20medians%2C%20in%20milliseconds%3A%0A%0A%7C%20Call%20%7C%20Images%20%7C%20Base%20%7C%20Change%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%20Pretrained%20client%20forward%20%7C%201%20%7C%2027.493%20%7C%2023.203%20%7C%0A%7C%20Public%20represent%20%7C%201%20%7C%2028.243%20%7C%2023.290%20%7C%0A%7C%20Pretrained%20client%20forward%20%7C%208%20%7C%20199.294%20%7C%20167.262%20%7C%0A%7C%20Public%20represent%20%7C%208%20%7C%20197.421%20%7C%20167.960%20%7C%0A%0AThe%20public-call%20latency%20decreases%20by%20about%20**17.5%25**%20for%20one%20image%20and%20**14.9%25**%20for%20eight%20images%20in%20this%20setup.%0A%0AA%20separate%20CPU%20profiler%20pass%20over%20the%20same%20pretrained%20forward%20call%20reports%3A%0A%0A%7C%20Padding%20work%20%7C%20Base%20%7C%20Change%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%20Explicit%20%60aten%3A%3Aconstant_pad_nd%60%20calls%20%7C%2074%20%7C%208%20%7C%0A%7C%20Cumulative%20padding%20allocation%2C%20one%20image%20%7C%2027%2C535%2C664%20bytes%20%7C%208%2C415%2C952%20bytes%20%7C%0A%7C%20Cumulative%20padding%20allocation%2C%20eight%20images%20%7C%20220%2C285%2C312%20bytes%20%7C%2067%2C327%2C616%20bytes%20%7C%0A%0AThe%20roughly%20**69.4%25**%20reduction%20is%20in%20cumulative%20allocation%20attributed%20to%20explicit%20padding%2C%20not%20total%20allocation%20or%20peak%20resident%20memory.%20The%20benefit%20is%20specific%20to%20this%20PyTorch%20GhostFaceNet%20path%3B%20GPU%20latency%20and%20other%20models%20are%20not%20inferred%20from%20these%20CPU%20measurements."
+}
+

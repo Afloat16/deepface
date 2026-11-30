@@ -1,0 +1,83 @@
+{
+  "checkpoint_sha256": "2cf25bf022145a9b7682c7b337f07b27356b6cd6b68cb54a487912600131d04b",
+  "measurements": [
+    {
+      "name": "client_forward",
+      "batch": 1,
+      "baseline_ms": 27.492511,
+      "candidate_ms": 23.203322,
+      "speedup": 1.1848523672601707,
+      "latency_reduction": 0.15601299568453386,
+      "baseline_cpu_ms": 27.490211,
+      "candidate_cpu_ms": 23.199935,
+      "outputs_exactly_identical": true
+    },
+    {
+      "name": "public_represent",
+      "batch": 1,
+      "baseline_ms": 28.242703,
+      "candidate_ms": 23.290038,
+      "speedup": 1.2126516496022892,
+      "latency_reduction": 0.175360871089428,
+      "baseline_cpu_ms": 28.240169,
+      "candidate_cpu_ms": 23.287536,
+      "outputs_exactly_identical": true
+    },
+    {
+      "name": "client_forward",
+      "batch": 8,
+      "baseline_ms": 199.29372,
+      "candidate_ms": 167.26206,
+      "speedup": 1.191505832225192,
+      "latency_reduction": 0.16072588739875993,
+      "baseline_cpu_ms": 199.20262,
+      "candidate_cpu_ms": 167.264862,
+      "outputs_exactly_identical": true
+    },
+    {
+      "name": "public_represent",
+      "batch": 8,
+      "baseline_ms": 197.421109,
+      "candidate_ms": 167.960497,
+      "speedup": 1.1754020292045217,
+      "latency_reduction": 0.1492272642435617,
+      "baseline_cpu_ms": 197.148499,
+      "candidate_cpu_ms": 167.944533,
+      "outputs_exactly_identical": true
+    }
+  ],
+  "padding_allocation": {
+    "baseline": [
+      {
+        "batch": 1,
+        "calls": 74,
+        "gross_padding_allocated_bytes": 27535664
+      },
+      {
+        "batch": 8,
+        "calls": 74,
+        "gross_padding_allocated_bytes": 220285312
+      }
+    ],
+    "candidate": [
+      {
+        "batch": 1,
+        "calls": 8,
+        "gross_padding_allocated_bytes": 8415952
+      },
+      {
+        "batch": 8,
+        "calls": 8,
+        "gross_padding_allocated_bytes": 67327616
+      }
+    ]
+  },
+  "fresh_process_pairs": 5,
+  "warmups": 2,
+  "repeats": 7,
+  "affinity": [
+    8
+  ],
+  "torch_intraop_threads": 1,
+  "torch_interop_threads": 1
+}

@@ -1,0 +1,70 @@
+{
+  "repository": "serengil/deepface",
+  "category": "Latest verified top-30 contributor positions",
+  "title": "perf: avoid duplicate VGG-Face weight allocations during loading",
+  "branch": "perf/vgg-checkpoint-allocation-20261130b",
+  "source_sha": "e9b5644c1503097e603e488c85e5d28c311eed7d",
+  "source_tree": "38d1dfe957105158c2906b4ad424e5b1db88a8be",
+  "local_tested_commit": "7c41591f0ddbebc51417a6b4812c02cb0c2ae047",
+  "base_branch": "master",
+  "base_sha": "8cec026045be164e14b510c55c1264e743dc4999",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "open_author_prs": 9,
+  "cap": 20,
+  "reserved_this_round": 2,
+  "source_url": "https://github.com/Afloat16/deepface/commit/e9b5644c1503097e603e488c85e5d28c311eed7d",
+  "compare_url": "https://github.com/serengil/deepface/compare/master...Afloat16:deepface:perf/vgg-checkpoint-allocation-20261130b",
+  "pr_created": false,
+  "pr_error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+  "merged": false,
+  "core_benefit": "Avoid initializing and copying a redundant 580 MB VGG-Face parameter set. Cached-checkpoint build_model time median 1845.671 ms to 970.511 ms; loading-phase process peak 1389204 KiB to 853956 KiB.",
+  "tests": {
+    "related_native": {
+      "passed": 39,
+      "skipped": 1,
+      "deselected": 4,
+      "new_tests": 20,
+      "skip_reason": "TensorFlow-only test",
+      "deselected_reason": "Unaffected Facenet and SFace models"
+    },
+    "pylint": "Python 3.10.22 / pylint 2.15.10: full source 10.00/10",
+    "mypy": "Python 3.10.22 / mypy 1.14.1: 145 source files, no issues",
+    "format": "Black 24.10.0 at 100 columns for new test and changed loader; git diff --check clean",
+    "pretrained_public_api": {
+      "checkpoint_sha256": "17a7821521e0effa44dd4003bcd80787a0ed082ec68649328fe01f1cd80d24c1",
+      "checkpoint_bytes": 580022362,
+      "model_state_bytes": 580011512,
+      "fresh_pairs": 5,
+      "affinity": [
+        8
+      ],
+      "torch_threads": 1,
+      "all_model_state_values_shapes_dtypes_strides_identical": true,
+      "all_represent_results_identical": true,
+      "verify_fields_identical_except_elapsed_time": true,
+      "inputs_unchanged": true,
+      "summary_file": "numeric_new/vgg-loading-summary.json",
+      "script": "numeric_new/benchmark_recognition_loading.py"
+    },
+    "limitations": [
+      "The complete CPU inference sequence peaks 2.0% higher (33.28 MiB) despite the lower loading-stage peak; disclosed in PR.",
+      "No claim of faster inference or lower whole-service memory.",
+      "Full all-model/download/backend matrix, CUDA/GPU memory and ONNX export not tested.",
+      "ArcFace prototype withdrawn after adverse startup-time results; not included or counted.",
+      "Performance improvement; no functional baseline failure claimed."
+    ]
+  },
+  "files": [
+    "deepface/models/facial_recognition/pytorch/TorchFacialRecognition.py",
+    "deepface/models/facial_recognition/pytorch/VGGFace.py",
+    "tests/unit/test_torch_weight_loading.py"
+  ],
+  "policy": "No forced attribution or stricter author-open limit found. Repository PR template followed.",
+  "dedup_file": "numeric_new/vgg-loading-dedup.json",
+  "body_file": "numeric_new/vgg-loading-pr-body.md",
+  "prefill_url": "https://github.com/serengil/deepface/compare/master...Afloat16:deepface:perf/vgg-checkpoint-allocation-20261130b?expand=1&title=perf%3A%20avoid%20duplicate%20VGG-Face%20weight%20allocations%20during%20loading&body=%23%23%20Tickets%0A%0ASelf-contained%2C%20measured%20improvement%20to%20PyTorch%20VGG-Face%20initialization.%0A%0A%23%23%23%20What%20has%20been%20done%0A%0AThe%20VGG-Face%20factory%20allocates%20and%20randomly%20initializes%20145%2C002%2C878%20float32%20parameters%2C%20then%20loads%20a%20second%20full%20set%20from%20its%20checkpoint%20and%20copies%20those%20values%20over%20the%20initialized%20parameters.%20The%20first%20set%20of%20random%20values%20is%20never%20used%20for%20inference.%0A%0ABuild%20the%20pretrained%20model%20structure%20on%20the%20meta%20device%20and%20assign%20the%20checkpoint%20tensors%20when%20loading%20it.%20The%20shared%20loader%20retains%20its%20existing%20copy%20behavior%20by%20default.%20Its%20explicit%20assignment%20option%20preserves%20the%20model's%20expected%20dtypes%2C%20checkpoint%20version%20metadata%2C%20strict%20validation%2C%20and%20legacy%20BatchNorm%20counter%20defaults.%0A%0AThe%20normal%20%60base_model()%60%20constructor%20is%20unchanged.%20All%20580%2C011%2C512%20bytes%20of%20model%20state%2C%20including%20the%20classifier%2C%20remain%20present%20with%20identical%20values%20and%20layouts.%20This%20is%20separate%20from%20%231771%2C%20which%20releases%20the%20unused%20classifier%20after%20loading.%20No%20classifier%20removal%20is%20included%20here.%0A%0A%23%23%23%20Measured%20behavior%0A%0ABase%3A%20%608cec026045be164e14b510c55c1264e743dc4999%60.%20Linux%20x86-64%2C%20Python%203.12.14%2C%20PyTorch%202.6.0%2Bcpu%2C%20NumPy%201.26.4%2C%20OpenCV%204.11.0.%0A%0AFive%20fresh%20baseline%2Fcandidate%20process%20pairs%2C%20alternating%20order%2C%20pinned%20to%20CPU%208%20with%20one%20Torch%20intra-op%20and%20inter-op%20thread.%20Imports%2C%20image%20decoding%2C%20and%20a%20streaming%20checkpoint%20hash%20occur%20before%20timing.%20The%20official%20checkpoint%20is%20already%20cached%3B%20its%20hash%20read%20also%20warms%20the%20filesystem%20cache.%20Each%20process%20calls%20%60DeepFace.build_model(%22VGG-Face%22)%60%20once%2C%20then%20%60DeepFace.represent(...%2C%20detector_backend%3D%22skip%22)%60%20for%20batches%20of%20one%20and%20four%2C%20followed%20by%20a%20two-image%20%60DeepFace.verify%60%20call.%20Inputs%20are%20the%20first%20four%20repository%20dataset%20images%20resized%20to%20224%20x%20224%20BGR.%0A%0AMedians%20across%20the%20five%20processes%20per%20version%3A%0A%0A%7C%20Measurement%20%7C%20Base%20%7C%20Change%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%20Model-loading%20wall%20time%20%7C%201%2C845.671%20ms%20%7C%20970.511%20ms%20%7C%0A%7C%20Process%20peak%20RSS%20through%20model%20loading%20%7C%201%2C356.645%20MiB%20%7C%20833.941%20MiB%20%7C%0A%7C%20Process%20peak%20RSS%20through%20the%20complete%20inference%20sequence%20%7C%201%2C661.215%20MiB%20%7C%201%2C694.496%20MiB%20%7C%0A%0ALoading%20is%20**47.4%25%20faster**%20in%20this%20setup%20and%20its%20peak%20is%20**522.70%20MiB%20lower%20(38.5%25)**.%20The%20complete%20CPU%20inference%20sequence%20instead%20peaks%20**33.28%20MiB%20higher%20(2.0%25)**.%20The%20benefit%20is%20specific%20to%20initialization%3B%20these%20results%20do%20not%20establish%20lower%20whole-service%20memory%20or%20faster%20inference.%20GPU%20memory%2C%20CUDA%2C%20and%20ONNX%20export%20were%20not%20tested.%0A%0AAll%20ten%20processes%20return%20exactly%20the%20same%20complete%20representation%20results%2C%20verification%20fields%20other%20than%20elapsed%20time%2C%20full%20model-state%20hashes%2C%20shapes%2C%20dtypes%2C%20and%20strides.%20Inputs%20remain%20unchanged.%0A%0AOfficial%20checkpoint%3A%20%5Bvgg_face_weights.pth%5D(https%3A%2F%2Fgithub.com%2Fserengil%2Fdeepface_models%2Freleases%2Fdownload%2Fv1.0%2Fvgg_face_weights.pth)%2C%20580%2C022%2C362%20bytes.%0A%0ASHA-256%3A%20%6017a7821521e0effa44dd4003bcd80787a0ed082ec68649328fe01f1cd80d24c1%60.%0A%0A%23%23%20How%20to%20test%0A%0AThe%20new%2020-case%20suite%20uses%20real%20Torch%20serialization%20and%20loading%2C%20covering%20current%20and%20legacy%20serialization%20formats%2C%20parameter%20and%20buffer%20values%2C%20evaluation%20mode%2C%20predictions%2C%20dtype%20conversion%2C%20parameter%20identity%20in%20copy%20mode%2C%20checkpoint%20version%20metadata%2C%20strict%20keys%2C%20and%20existing%20download-error%20guidance.%0A%0ARelated%20repository%20suites%20on%20the%20final%20source%3A%20**39%20passed%2C%201%20skipped%2C%204%20deselected**.%20The%20skip%20requires%20TensorFlow%3B%20the%20deselected%20cases%20use%20the%20unaffected%20Facenet%20and%20SFace%20models.%0A%0A%60%60%60sh%0Acd%20tests%2Funit%0ADEEPFACE_BACKEND_ENGINE%3Dpytorch%20OMP_NUM_THREADS%3D1%20python%20-m%20pytest%20-q%20%5C%0A%20%20test_commons.py%20test_torch_weight_loading.py%20test_represent.py%20%5C%0A%20%20-k%20'not%20Facenet%20and%20not%20SFace'%0A%60%60%60%0A%0AFull%20Pylint%202.15.10%3A%20**10.00%2F10**.%20Full%20MyPy%201.14.1%3A%20**145%20source%20files%20passed**.%20These%20gates%20ran%20on%20Python%203.10.22%2C%20matching%20CI's%20Python%20minor%20version.%20Black%2024.10.0%20at%20the%20project's%20100-column%20style%20and%20%60git%20diff%20--check%60%20pass%20for%20the%20new%20test%20and%20changed%20loader.%0A%0AThe%20full%20all-model%2Fdownload%2Fbackend%20matrix%20was%20not%20run.%20The%20baseline%20has%20no%20functional-output%20failure%20in%20this%20workload%3A%20this%20change%20removes%20redundant%20initialization%20and%20checkpoint-copy%20work."
+}
+

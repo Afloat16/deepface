@@ -1,0 +1,23 @@
+{
+  "repository": "serengil/deepface",
+  "candidate": "ArcFace meta initialization",
+  "published": false,
+  "counted": false,
+  "reason": "Five fresh process pairs found slower model loading in four pairs; later inference peaks saved only a fraction of the initial loading peak reduction. Restored ArcFace.py to upstream base before final VGG tests and publication.",
+  "evidence_files": "numeric_new/checkpoint-final-arcface-{baseline,candidate}-{0..4}.json",
+  "base_load_ms": [
+    791.981522,
+    465.27327,
+    460.459956,
+    340.52329,
+    372.910025
+  ],
+  "candidate_load_ms": [
+    449.523589,
+    691.733239,
+    591.833111,
+    511.995508,
+    467.376507
+  ]
+}
+

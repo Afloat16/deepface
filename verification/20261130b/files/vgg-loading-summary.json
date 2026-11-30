@@ -1,0 +1,156 @@
+{
+  "model": "VGG-Face",
+  "fresh_pairs": 5,
+  "affinity": [
+    8
+  ],
+  "torch_threads": 1,
+  "torch": "2.6.0+cpu",
+  "checkpoint_sha256": "17a7821521e0effa44dd4003bcd80787a0ed082ec68649328fe01f1cd80d24c1",
+  "checkpoint_size": 580022362,
+  "state_sha256": "00bce53172c5c01f55a4ba20b8ddcace1a9b489846f643373ad73a45827993ed",
+  "state_tensor_bytes": 580011512,
+  "state_layout_identical": true,
+  "full_state_values_identical": true,
+  "public_outputs_identical": true,
+  "inputs_unchanged": true,
+  "metrics": {
+    "start_peak_kib": {
+      "baseline": [
+        277764,
+        277668,
+        277632,
+        277636,
+        277684
+      ],
+      "candidate": [
+        277512,
+        277800,
+        277708,
+        277692,
+        277412
+      ],
+      "median_baseline": 277668,
+      "median_candidate": 277692,
+      "relative_change_percent": 0.008643415877962468
+    },
+    "load_peak_kib": {
+      "baseline": [
+        1389300,
+        1389204,
+        1389164,
+        1389172,
+        1389220
+      ],
+      "candidate": [
+        853756,
+        854064,
+        853972,
+        853956,
+        853764
+      ],
+      "median_baseline": 1389204,
+      "median_candidate": 853956,
+      "relative_change_percent": -38.52911451449895
+    },
+    "after_inference_peak_kib": {
+      "baseline": [
+        1701084,
+        1713636,
+        1695236,
+        1689396,
+        1722136
+      ],
+      "candidate": [
+        1728092,
+        1735164,
+        1747628,
+        1747504,
+        1723548
+      ],
+      "median_baseline": 1701084,
+      "median_candidate": 1735164,
+      "relative_change_percent": 2.0034284021247517
+    },
+    "load_ns": {
+      "baseline": [
+        3076648053,
+        2265873239,
+        1845671236,
+        1717547049,
+        1757910428
+      ],
+      "candidate": [
+        1092271744,
+        970510780,
+        1171908593,
+        840426051,
+        837497310
+      ],
+      "median_baseline": 1845671236,
+      "median_candidate": 970510780,
+      "relative_change_percent": -47.416920138858366
+    },
+    "load_cpu_ns": {
+      "baseline": [
+        3073697094,
+        2264756816,
+        1845686562,
+        1717108562,
+        1757771319
+      ],
+      "candidate": [
+        1088439648,
+        966671917,
+        1167762308,
+        836804804,
+        835957927
+      ],
+      "median_baseline": 1845686562,
+      "median_candidate": 966671917,
+      "relative_change_percent": -47.625347829779564
+    },
+    "represent_batch_1_peak_kib": {
+      "baseline": [
+        1678944,
+        1675488,
+        1668736,
+        1667612,
+        1674772
+      ],
+      "candidate": [
+        1691932,
+        1682160,
+        1700384,
+        1682068,
+        1700144
+      ],
+      "median_baseline": 1674772,
+      "median_candidate": 1691932,
+      "relative_change_percent": 1.0246170822058254
+    },
+    "represent_batch_4_peak_kib": {
+      "baseline": [
+        1700384,
+        1712760,
+        1694428,
+        1688692,
+        1721260
+      ],
+      "candidate": [
+        1727276,
+        1734352,
+        1746768,
+        1746740,
+        1722736
+      ],
+      "median_baseline": 1700384,
+      "median_candidate": 1734352,
+      "relative_change_percent": 1.997666409469856
+    }
+  },
+  "source_files_sha256": {
+    "/workspace/scratch/bca8d20cf45d/numeric_new/deepface/deepface/models/facial_recognition/pytorch/VGGFace.py": "07cb473db5df414cf7791599e37486ca51a5cf9efd6c658efee35f5aa404cf77",
+    "/workspace/scratch/bca8d20cf45d/numeric_new/deepface/deepface/models/facial_recognition/pytorch/TorchFacialRecognition.py": "4416c7ccf1da13d9595bc6ed7171df75948d5fa1a5733e4eb82c13cd215422da"
+  }
+}

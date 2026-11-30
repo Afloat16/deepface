@@ -1,0 +1,24 @@
+[
+  {
+    "model": "GhostFaceNet",
+    "url": "https://github.com/serengil/deepface_models/releases/download/v1.0/ghostfacenet_v1.pth",
+    "bytes": 16545278,
+    "sha256": "2cf25bf022145a9b7682c7b337f07b27356b6cd6b68cb54a487912600131d04b",
+    "source_sha": "da588c31f79b48974f5d18da2ecb8541dc9bc154"
+  },
+  {
+    "model": "VGG-Face",
+    "url": "https://github.com/serengil/deepface_models/releases/download/v1.0/vgg_face_weights.pth",
+    "bytes": 580022362,
+    "sha256": "17a7821521e0effa44dd4003bcd80787a0ed082ec68649328fe01f1cd80d24c1",
+    "source_sha": "e9b5644c1503097e603e488c85e5d28c311eed7d"
+  },
+  {
+    "model": "ArcFace",
+    "url": "https://github.com/serengil/deepface_models/releases/download/v1.0/arcface_weights.pth",
+    "bytes": 136769940,
+    "sha256": "70ad0c959f3a1b02c7b09f31193d24a7b72d70f3331272d585b64a78089d5caf",
+    "published": false,
+    "note": "Excluded meta-loading experiment; no ArcFace source change published."
+  }
+]

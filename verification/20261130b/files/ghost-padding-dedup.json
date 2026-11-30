@@ -1,0 +1,61 @@
+{
+  "repository": "serengil/deepface",
+  "base_sha": "8cec026045be164e14b510c55c1264e743dc4999",
+  "author": "Afloat16",
+  "author_history_count": 109,
+  "fork_branch_count": 149,
+  "complete_history_and_branches_file": "numeric_new/deepface-dedup.json",
+  "open_author_prs": 9,
+  "cap": 20,
+  "reserved_this_round": 1,
+  "open_pr_numbers": [
+    1773,
+    1772,
+    1771,
+    1770,
+    1769,
+    1767,
+    1766,
+    1765,
+    1764
+  ],
+  "queries": [
+    {
+      "q": "repo:serengil/deepface is:pr GhostFaceNet padding",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr GhostFaceNet performance",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr convolution padding pytorch",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"native padding\"",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"F.pad\"",
+      "count": 0
+    }
+  ],
+  "prior_proposals_reviewed": "All author PR history and fork branches were checked for GhostFaceNet, padding, and feature-map allocation changes; no matching prior submitted implementation found.",
+  "excluded_directions": [
+    {
+      "issue": 1691,
+      "branch": "fix/model-first-load-20261109",
+      "reason": "Existing own model first-load race fix; not reused."
+    }
+  ],
+  "rules": {
+    "paths": [
+      ".github/pull_request_template.md"
+    ],
+    "forced_ai_attribution": false,
+    "forced_coauthor": false,
+    "author_open_cap_found": null
+  }
+}
+

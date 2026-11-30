@@ -1,0 +1,10 @@
+0 baseline VGG-Face load_ms 3076.648053 load_peak_kib 1389300 inference_peak_kib 1701084
+0 candidate VGG-Face load_ms 1092.271744 load_peak_kib 853756 inference_peak_kib 1728092
+1 candidate VGG-Face load_ms 970.51078 load_peak_kib 854064 inference_peak_kib 1735164
+1 baseline VGG-Face load_ms 2265.873239 load_peak_kib 1389204 inference_peak_kib 1713636
+2 baseline VGG-Face load_ms 1845.671236 load_peak_kib 1389164 inference_peak_kib 1695236
+2 candidate VGG-Face load_ms 1171.908593 load_peak_kib 853972 inference_peak_kib 1747628
+3 candidate VGG-Face load_ms 840.426051 load_peak_kib 853956 inference_peak_kib 1747504
+3 baseline VGG-Face load_ms 1717.547049 load_peak_kib 1389172 inference_peak_kib 1689396
+4 baseline VGG-Face load_ms 1757.910428 load_peak_kib 1389220 inference_peak_kib 1722136
+4 candidate VGG-Face load_ms 837.49731 load_peak_kib 853764 inference_peak_kib 1723548

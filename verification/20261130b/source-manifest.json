@@ -1,0 +1,20 @@
+[
+  {
+    "repository": "serengil/deepface",
+    "title": "perf: fold GhostFaceNet padding into stride-one convolutions",
+    "source_sha": "da588c31f79b48974f5d18da2ecb8541dc9bc154",
+    "source_tree": "3aa81667b00df552d1a9b1f0b629ced3356c57fe",
+    "base_sha": "8cec026045be164e14b510c55c1264e743dc4999",
+    "branch": "perf/ghostfacenet-native-padding-20261130b",
+    "source_url": "https://github.com/Afloat16/deepface/commit/da588c31f79b48974f5d18da2ecb8541dc9bc154"
+  },
+  {
+    "repository": "serengil/deepface",
+    "title": "perf: avoid duplicate VGG-Face weight allocations during loading",
+    "source_sha": "e9b5644c1503097e603e488c85e5d28c311eed7d",
+    "source_tree": "38d1dfe957105158c2906b4ad424e5b1db88a8be",
+    "base_sha": "8cec026045be164e14b510c55c1264e743dc4999",
+    "branch": "perf/vgg-checkpoint-allocation-20261130b",
+    "source_url": "https://github.com/Afloat16/deepface/commit/e9b5644c1503097e603e488c85e5d28c311eed7d"
+  }
+]

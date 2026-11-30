@@ -1,0 +1,1294 @@
+{
+  "repository": "serengil/deepface",
+  "base_sha": "8cec026045be164e14b510c55c1264e743dc4999",
+  "author": "Afloat16",
+  "complete_author_history_count": 109,
+  "fork_branches_before_round": 149,
+  "fork_branches_after_publishing": 151,
+  "history_file": "numeric_new/deepface-dedup.json",
+  "branches": [
+    {
+      "name": "afloat/20261111-atomic-local-gallery",
+      "commit": {
+        "sha": "762be92af7e0c6d9fda41664dff8e0d3d42bbdc8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/762be92af7e0c6d9fda41664dff8e0d3d42bbdc8"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-batched-exact-search",
+      "commit": {
+        "sha": "e6d046d4b6d52a7ae1bdf26bdf3f4550d951120d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e6d046d4b6d52a7ae1bdf26bdf3f4550d951120d"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-cassandra-index-retry",
+      "commit": {
+        "sha": "3b6fc9a365984a7a28173110bd5fa7686cbf1e1c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/3b6fc9a365984a7a28173110bd5fa7686cbf1e1c"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-mediapipe-rgb-input",
+      "commit": {
+        "sha": "e5815c99647a4628f9e6d6ce10937cf13a7d0714",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e5815c99647a4628f9e6d6ce10937cf13a7d0714"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-milvus-stable-ids",
+      "commit": {
+        "sha": "ed2f890da373136836648aa06a61d14b04f09d47",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/ed2f890da373136836648aa06a61d14b04f09d47"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-mssql-error-codes",
+      "commit": {
+        "sha": "aab83415ca89128a9916c5dffc9cf4e7b905439f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/aab83415ca89128a9916c5dffc9cf4e7b905439f"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-onnx-protobuf-bounds",
+      "commit": {
+        "sha": "775a53524c686c7d777aac6122cced3f458a7701",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/775a53524c686c7d777aac6122cced3f458a7701"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-pinecone-index-names",
+      "commit": {
+        "sha": "294973e25e2e2e300e7b0c82b643fd1a23ecd7b0",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/294973e25e2e2e300e7b0c82b643fd1a23ecd7b0"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-redis-atomic-claims",
+      "commit": {
+        "sha": "8600de95c589cedcc1f172e0e87ceca2d024795a",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/8600de95c589cedcc1f172e0e87ceca2d024795a"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111-yunet-empty-nms",
+      "commit": {
+        "sha": "0bc49479b4b6be9a7c4d538427a3bcd34dd5c557",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/0bc49479b4b6be9a7c4d538427a3bcd34dd5c557"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-database-query-cleanup",
+      "commit": {
+        "sha": "127446f30476aaab935e0f446e00528e66a20d27",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/127446f30476aaab935e0f446e00528e66a20d27"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-directml-session",
+      "commit": {
+        "sha": "0c8293029154fad7960cb8debe85dd8240e55933",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/0c8293029154fad7960cb8debe85dd8240e55933"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-distance-dimensions",
+      "commit": {
+        "sha": "97c4aa68cb545ca7b1e47afb1ea2a893fb30744f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/97c4aa68cb545ca7b1e47afb1ea2a893fb30744f"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-gallery-hash-nanoseconds",
+      "commit": {
+        "sha": "41b85329210f9dc5bc00bc942b9c4e86342ddab4",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/41b85329210f9dc5bc00bc942b9c4e86342ddab4"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-gdown-soft-failure",
+      "commit": {
+        "sha": "787e595863e642abef5a5dec6db2446021277b85",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/787e595863e642abef5a5dec6db2446021277b85"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-neo4j-uri",
+      "commit": {
+        "sha": "773e739665758774a1be8c597d0b03af0e03fffe",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/773e739665758774a1be8c597d0b03af0e03fffe"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-represent-empty-faces",
+      "commit": {
+        "sha": "84ca39f591314e899428e55e7cf5f22895b59470",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/84ca39f591314e899428e55e7cf5f22895b59470"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-represent-sequences",
+      "commit": {
+        "sha": "c86f598aa51f52bef162f0a6ad4ae1fe1e9195be",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/c86f598aa51f52bef162f0a6ad4ae1fe1e9195be"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-stream-remote-gallery",
+      "commit": {
+        "sha": "6b71df1950ef4840751aa7c39720593527434474",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/6b71df1950ef4840751aa7c39720593527434474"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111b-stream-resource-cleanup",
+      "commit": {
+        "sha": "6ff9e051c40e506c4d92b3d9ac18144654fb6189",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/6ff9e051c40e506c4d92b3d9ac18144654fb6189"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111c-search-client-cleanup",
+      "commit": {
+        "sha": "7e9a4f75bcfd841972ad0347a35637fd42e8edf3",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7e9a4f75bcfd841972ad0347a35637fd42e8edf3"
+      },
+      "protected": false
+    },
+    {
+      "name": "afloat/20261111d-gray-normalized-faces",
+      "commit": {
+        "sha": "acb9440ca4dcb8cdb2b1c6362a42beffe3e5906b",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/acb9440ca4dcb8cdb2b1c6362a42beffe3e5906b"
+      },
+      "protected": false
+    },
+    {
+      "name": "ci/pin-deepface-ubuntu-24-04",
+      "commit": {
+        "sha": "e6cf9413689ca67a677a3becaaa7e387f7303c1f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e6cf9413689ca67a677a3becaaa7e387f7303c1f"
+      },
+      "protected": false
+    },
+    {
+      "name": "docs/custom-distance-batches",
+      "commit": {
+        "sha": "4335d238c2bdc054eb4222e7b1978b7ed2de6b78",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/4335d238c2bdc054eb4222e7b1978b7ed2de6b78"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/align-crop-projection-centers",
+      "commit": {
+        "sha": "6aea29c22a2045e67052b3e09ce3a64c7ac027cb",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/6aea29c22a2045e67052b3e09ce3a64c7ac027cb"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/angular-distance-roundoff",
+      "commit": {
+        "sha": "08493d6e896c3625cdc91150422223ea95e7a8af",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/08493d6e896c3625cdc91150422223ea95e7a8af"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/ann-query-face-order-20261109",
+      "commit": {
+        "sha": "c2e351ad8bdcc90d35ff0ed6be3c0cde803a8d4d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/c2e351ad8bdcc90d35ff0ed6be3c0cde803a8d4d"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/api-form-boolean-options",
+      "commit": {
+        "sha": "b9e6bf2ede4d978a0b90b2b357e4454c6b6684cf",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/b9e6bf2ede4d978a0b90b2b357e4454c6b6684cf"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/atomic-archive-model-cache",
+      "commit": {
+        "sha": "e0e9434d439d027659f8929d364906083bea925e",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e0e9434d439d027659f8929d364906083bea925e"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/cached-gallery-query-20261109",
+      "commit": {
+        "sha": "e6f2cc7121dddca72d50f1312c86f8de4d8feba9",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e6f2cc7121dddca72d50f1312c86f8de4d8feba9"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/cassandra-contact-points-20261109",
+      "commit": {
+        "sha": "7740b0451973d66f69282128b0f6e4ca1264296d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7740b0451973d66f69282128b0f6e4ca1264296d"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/centerface-proposal-geometry-and-nms",
+      "commit": {
+        "sha": "74b33f1604707dd4c302fceffdd6a0706eb6f897",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/74b33f1604707dd4c302fceffdd6a0706eb6f897"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/centerface-request-geometry",
+      "commit": {
+        "sha": "adef29bb5e37ab59465e9eac86d2f861fcbf8f0a",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/adef29bb5e37ab59465e9eac86d2f861fcbf8f0a"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/centerface-request-geometry-20261127",
+      "commit": {
+        "sha": "31dc4486b34f178eff8851d9be5778da6d6c5766",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/31dc4486b34f178eff8851d9be5778da6d6c5766"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/convert-bfloat16-inference-outputs",
+      "commit": {
+        "sha": "bf70e637e58529442855f50a6903b609c6455a46",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/bf70e637e58529442855f50a6903b609c6455a46"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/custom-distance-result-ownership-20261126",
+      "commit": {
+        "sha": "cec53696f9d855b5dfa7500ebd36ad5632ae6fc8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/cec53696f9d855b5dfa7500ebd36ad5632ae6fc8"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/dark-byte-image-scale-20261109",
+      "commit": {
+        "sha": "95ec8b8d15eadc833ff2529a0f9c9d1e299bbaf1",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/95ec8b8d15eadc833ff2529a0f9c9d1e299bbaf1"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/datastore-normalized-euclidean-metric",
+      "commit": {
+        "sha": "692564ca96393d884d80a462f6d3ad3361fb6f53",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/692564ca96393d884d80a462f6d3ad3361fb6f53"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/embedding-distance-numerics",
+      "commit": {
+        "sha": "7f9903d0c908e077a90bc7492526b7ce9400922c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7f9903d0c908e077a90bc7492526b7ce9400922c"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/exclusive-face-region-bounds",
+      "commit": {
+        "sha": "742092ac67e714e99cec4f54f72f2f386966eb43",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/742092ac67e714e99cec4f54f72f2f386966eb43"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/explicit-zero-threshold",
+      "commit": {
+        "sha": "c1cba7c83be434eb55430a2bac67c96fc989924f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/c1cba7c83be434eb55430a2bac67c96fc989924f"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/faiss-gallery-reconciliation",
+      "commit": {
+        "sha": "62cb7ad99e971b53ec0eb569205610af085a7e33",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/62cb7ad99e971b53ec0eb569205610af085a7e33"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/find-query-bgr",
+      "commit": {
+        "sha": "4e2e180dfdf98a999f2de4b39345dd501a1162f9",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/4e2e180dfdf98a999f2de4b39345dd501a1162f9"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/ftp-gallery-connections",
+      "commit": {
+        "sha": "7d514e9786eca9c9a5cf5b64913ec2941c5abdfd",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7d514e9786eca9c9a5cf5b64913ec2941c5abdfd"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/ftp-image-path-encoding-20261104",
+      "commit": {
+        "sha": "81f7563eccab37c16c133739da4ec75f9e21ae50",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/81f7563eccab37c16c133739da4ec75f9e21ae50"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/gallery-detection-policy-20261116",
+      "commit": {
+        "sha": "3298d5b638470b52818537674d40fa7132df49af",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/3298d5b638470b52818537674d40fa7132df49af"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/gallery-image-read-errors",
+      "commit": {
+        "sha": "b55ff72c02fa9719e13c62a244684d103fe8abfa",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/b55ff72c02fa9719e13c62a244684d103fe8abfa"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/gallery-store-lifetime-20261116",
+      "commit": {
+        "sha": "a3c727ba09229970acc3130474ff6044c4a356c4",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/a3c727ba09229970acc3130474ff6044c4a356c4"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/graph-attribute-region-match-20261109",
+      "commit": {
+        "sha": "fa0d714ece01551d8b9a573d0bfc21a60aabf396",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/fa0d714ece01551d8b9a573d0bfc21a60aabf396"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/http-image-content-encoding-20261127",
+      "commit": {
+        "sha": "c4960c217f2b50a99c95f04a9e7a13bf791769c8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/c4960c217f2b50a99c95f04a9e7a13bf791769c8"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/http-image-response-cleanup-20261104",
+      "commit": {
+        "sha": "39bc7a95c73be0fabbbb59548e978237a0faf716",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/39bc7a95c73be0fabbbb59548e978237a0faf716"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/http-integer-options-20261109",
+      "commit": {
+        "sha": "a81fba735f3e79c179b2c779d698caa807413ad7",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/a81fba735f3e79c179b2c779d698caa807413ad7"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/mediapipe-compatible-install-20261116",
+      "commit": {
+        "sha": "b0b89a8b3ef71619260b8f03361c247d20cddf92",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/b0b89a8b3ef71619260b8f03361c247d20cddf92"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/mediapipe-graph-concurrency-20261116",
+      "commit": {
+        "sha": "1a2e94574abf26d1027b486cb956ca96f2aa7a1e",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/1a2e94574abf26d1027b486cb956ca96f2aa7a1e"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/milvus-distance-units",
+      "commit": {
+        "sha": "015e012f27f0043a6c714f33de8c7afb0c8d4f5d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/015e012f27f0043a6c714f33de8c7afb0c8d4f5d"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/milvus-registration-idempotence-20261116",
+      "commit": {
+        "sha": "df5746c3bd6baf0fd347430fb7d91af926baabc1",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/df5746c3bd6baf0fd347430fb7d91af926baabc1"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/mixed-verification-images-20261109",
+      "commit": {
+        "sha": "e050942522fbe173cbbc8563ca0ed6637aa4494b",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e050942522fbe173cbbc8563ca0ed6637aa4494b"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/model-first-load-20261109",
+      "commit": {
+        "sha": "f31c0e970800bd092b78cf518682d65a0cde3d3f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/f31c0e970800bd092b78cf518682d65a0cde3d3f"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/mongo-counter-initialization-20261116",
+      "commit": {
+        "sha": "7410c21eb2c17f2ec5d2eeedea670ee6f504ad4b",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7410c21eb2c17f2ec5d2eeedea670ee6f504ad4b"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/mongo-write-errors-20261109",
+      "commit": {
+        "sha": "d7953af355ffab20cb80d6578a2332940f0e9533",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/d7953af355ffab20cb80d6578a2332940f0e9533"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/mysql-index-transactions-20261116",
+      "commit": {
+        "sha": "8013b0cb57567e89095924641d19f900475e5c28",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/8013b0cb57567e89095924641d19f900475e5c28"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/mysql-uri-database-20261116",
+      "commit": {
+        "sha": "00e646f72aee4d18e692a4c91879bb1e923342a3",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/00e646f72aee4d18e692a4c91879bb1e923342a3"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/neo4j-native-vector-identity",
+      "commit": {
+        "sha": "93e0e473893a738283b82b685d151dd70b9a78a3",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/93e0e473893a738283b82b685d151dd70b9a78a3"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/neo4j-search-lifetime-20261116",
+      "commit": {
+        "sha": "5e31d5050a2495a44944fb4906f930c7bcf1adfd",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/5e31d5050a2495a44944fb4906f930c7bcf1adfd"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/normalize-fasnet-input-pixels",
+      "commit": {
+        "sha": "bd13cfad65713b86cb6ff997c59fb9d18ee31baf",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/bd13cfad65713b86cb6ff997c59fb9d18ee31baf"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-buffalo-input-scale",
+      "commit": {
+        "sha": "0577213591602d690c889158f1eab98db8b6fb38",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/0577213591602d690c889158f1eab98db8b6fb38"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-centerface-empty",
+      "commit": {
+        "sha": "c5fa2b67b770c999f89a59b8bb49721f49b2d303",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/c5fa2b67b770c999f89a59b8bb49721f49b2d303"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-clip-face-box",
+      "commit": {
+        "sha": "6fa7a20fe129f36751ac4da10d3bd91671a5d5c8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/6fa7a20fe129f36751ac4da10d3bd91671a5d5c8"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-confidence-threshold",
+      "commit": {
+        "sha": "18b35825a71f8629ac2c4b80315f2d952af57ba4",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/18b35825a71f8629ac2c4b80315f2d952af57ba4"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-facenet-prewhiten",
+      "commit": {
+        "sha": "34b474536b181425d302ab36edd9803a883d9fa1",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/34b474536b181425d302ab36edd9803a883d9fa1"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-faiss-missing-neighbours",
+      "commit": {
+        "sha": "6bcf6988a6d2312b34bccf50c68d33e2a9be8db6",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/6bcf6988a6d2312b34bccf50c68d33e2a9be8db6"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-form-image",
+      "commit": {
+        "sha": "1971d475d0f7492b0437823bb09895eaefb26810",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/1971d475d0f7492b0437823bb09895eaefb26810"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-milvus-complete-gallery",
+      "commit": {
+        "sha": "eca43d4edcef69fa75e4cd0037b1664d1edfbdd8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/eca43d4edcef69fa75e4cd0037b1664d1edfbdd8"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-missing-gallery-embedding",
+      "commit": {
+        "sha": "543e52832bbe3e140417a809a0824eb6424fac82",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/543e52832bbe3e140417a809a0824eb6424fac82"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/oct3-singleton-analyze-batch",
+      "commit": {
+        "sha": "ba7068227f7860b27d9b917387e39f41b108511e",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/ba7068227f7860b27d9b917387e39f41b108511e"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/pgvector-dimension-limit-20261116",
+      "commit": {
+        "sha": "045a318e5fcb697b3bb0102e8fff42fdbf575562",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/045a318e5fcb697b3bb0102e8fff42fdbf575562"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/pgvector-schema-scope-20261109",
+      "commit": {
+        "sha": "dd46687cc54d1196d7246e90976a5467f2038a40",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/dd46687cc54d1196d7246e90976a5467f2038a40"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/pgvector-vector-decoder-20261116",
+      "commit": {
+        "sha": "8547d3b76935a15bd63e55662b997dd0e876b041",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/8547d3b76935a15bd63e55662b997dd0e876b041"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/pinecone-client-lifetime-20261116",
+      "commit": {
+        "sha": "e87d2d261585ec657a19671288b191ef8303a4c7",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e87d2d261585ec657a19671288b191ef8303a4c7"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/pinecone-listing-pages-20261116",
+      "commit": {
+        "sha": "9f4926f88b536972ecd929d582b6554c6f84b2fd",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/9f4926f88b536972ecd929d582b6554c6f84b2fd"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/pinecone-read-without-provisioning-20261109",
+      "commit": {
+        "sha": "772e126b92b190e2da7d121ee479e4d0c5365a24",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/772e126b92b190e2da7d121ee479e4d0c5365a24"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/postgres-cursor-transactions-20261116",
+      "commit": {
+        "sha": "a440261ed0e45692df80e32ab9a719f1a9e5fee3",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/a440261ed0e45692df80e32ab9a719f1a9e5fee3"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/prefetch-buffalo-inference-weights",
+      "commit": {
+        "sha": "4ecf1b5d176eabda98583c0502022b10b8796092",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/4ecf1b5d176eabda98583c0502022b10b8796092"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/preserve-grpc-integer-identities",
+      "commit": {
+        "sha": "1919362d4f1a22f6bb356b2ea9e87c21fc461f8d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/1919362d4f1a22f6bb356b2ea9e87c21fc461f8d"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/preserve-qdrant-registered-identities",
+      "commit": {
+        "sha": "133e841cd9b24d819af8d445e70e1b24ef425a4b",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/133e841cd9b24d819af8d445e70e1b24ef425a4b"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/pytorch-bfloat16-numpy-output-20261129",
+      "commit": {
+        "sha": "d1ef53b30ee66d510cf857d3f701fa5f2b3a5070",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/d1ef53b30ee66d510cf857d3f701fa5f2b3a5070"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/qdrant-read-only-empty-search-20261127",
+      "commit": {
+        "sha": "7a296fe710b0c750aee2f9ebf2e0688912ec0bf7",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7a296fe710b0c750aee2f9ebf2e0688912ec0bf7"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/ranked-match-confidence-20261109",
+      "commit": {
+        "sha": "d8fdd5857c1ae2dbad680008a7b07ccd301ef33e",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/d8fdd5857c1ae2dbad680008a7b07ccd301ef33e"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/register-owned-client-cleanup",
+      "commit": {
+        "sha": "b396f65340023360b4c1abc8fab6308c4c56d8eb",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/b396f65340023360b4c1abc8fab6308c4c56d8eb"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/registration-path-case-20261116",
+      "commit": {
+        "sha": "d9cfd2fae6f2e5b72f18f5335a863f9c70138cc8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/d9cfd2fae6f2e5b72f18f5335a863f9c70138cc8"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/representation-batch-shape-20261029",
+      "commit": {
+        "sha": "2f6f1feb3986003432a68cb50f8a8bb23ba37df5",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/2f6f1feb3986003432a68cb50f8a8bb23ba37df5"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/representation-input-lifetime-20261129",
+      "commit": {
+        "sha": "f56c60f253f17284265b1c3f9dbc0c50cfff7fa1",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/f56c60f253f17284265b1c3f9dbc0c50cfff7fa1"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/s3-raw-keys-and-streams",
+      "commit": {
+        "sha": "e7ffeffe671a06497456c7a05d1abb14359f0f6d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e7ffeffe671a06497456c7a05d1abb14359f0f6d"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/serialize-ssd-inference",
+      "commit": {
+        "sha": "f6f6e2c73af418457ad8868417789ab2eb072e57",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/f6f6e2c73af418457ad8868417789ab2eb072e57"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/similarity-search-confidence-20261116",
+      "commit": {
+        "sha": "b32b56e480fcb8ac99a57cba4a67371107bfe3cb",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/b32b56e480fcb8ac99a57cba4a67371107bfe3cb"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/single-read-find-20261109",
+      "commit": {
+        "sha": "54994c71d0760cf0cc4e5b8c4b2cf6091f127cad",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/54994c71d0760cf0cc4e5b8c4b2cf6091f127cad"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/skipped-face-antispoof-20261116",
+      "commit": {
+        "sha": "9b34aaf2697f9bbf19c027890fc984a5b06760eb",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/9b34aaf2697f9bbf19c027890fc984a5b06760eb"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/skipped-face-region-20261029",
+      "commit": {
+        "sha": "98146a6e1f0af32e8646e4c1fd63f5452a313b2c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/98146a6e1f0af32e8646e4c1fd63f5452a313b2c"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/sqlite-failed-write-rollback-20261127",
+      "commit": {
+        "sha": "dced313748b40af2d3c84a609836af412d4e8c4c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/dced313748b40af2d3c84a609836af412d4e8c4c"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/sqlite-gallery-transactions",
+      "commit": {
+        "sha": "fbcc14685accb9cc370d9716f27d554eb14efa94",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/fbcc14685accb9cc370d9716f27d554eb14efa94"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/ssd-original-pixel-grid-20261109",
+      "commit": {
+        "sha": "ff68e59b3b88be70efd1677e9f3888e9bfe5489f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/ff68e59b3b88be70efd1677e9f3888e9bfe5489f"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/stream-recording-target-20261109",
+      "commit": {
+        "sha": "f160f42e6f6295df637d28261337d8ae825c6f9c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/f160f42e6f6295df637d28261337d8ae825c6f9c"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/thin-image-resizing-20261029",
+      "commit": {
+        "sha": "66c76b6d04c7917018471a5b2d5b1a20b03c3487",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/66c76b6d04c7917018471a5b2d5b1a20b03c3487"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/unicode-image-paths-20261104",
+      "commit": {
+        "sha": "75253dc87227cb4094be7714f5822ec30384a0a6",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/75253dc87227cb4094be7714f5822ec30384a0a6"
+      },
+      "protected": false
+    },
+    {
+      "name": "fix/weight-get-authorization-20261116",
+      "commit": {
+        "sha": "00a1a3135bc078e2a8d563122311b3835ba33e5a",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/00a1a3135bc078e2a8d563122311b3835ba33e5a"
+      },
+      "protected": false
+    },
+    {
+      "name": "master",
+      "commit": {
+        "sha": "060d9cce5389c072802d1cff5ceaba6c683fa4d8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/060d9cce5389c072802d1cff5ceaba6c683fa4d8"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/batch-large-sface-inference",
+      "commit": {
+        "sha": "82cdadbd5d8947b63bda859ec76ce67b57aa4a8c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/82cdadbd5d8947b63bda859ec76ce67b57aa4a8c"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/bounded-batch-euclidean",
+      "commit": {
+        "sha": "bdca6805ed16abafdaa44b6fccbea5b9ef223ca3",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/bdca6805ed16abafdaa44b6fccbea5b9ef223ca3"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/faiss-batched-queries-20261116",
+      "commit": {
+        "sha": "8f2fb8621d383e58f06bf2a55da9c9973d265ac8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/8f2fb8621d383e58f06bf2a55da9c9973d265ac8"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/file-gallery-refresh-and-materialization",
+      "commit": {
+        "sha": "7801abd711bb0bdfa9dd90f27343bac8b7a9dc8f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7801abd711bb0bdfa9dd90f27343bac8b7a9dc8f"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/gallery-read-indexes-20261116",
+      "commit": {
+        "sha": "cad3fe3621f66aef6dcbfb9596b34d6823e92d62",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/cad3fe3621f66aef6dcbfb9596b34d6823e92d62"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/ghostfacenet-native-padding-20261130b",
+      "commit": {
+        "sha": "da588c31f79b48974f5d18da2ecb8541dc9bc154",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/da588c31f79b48974f5d18da2ecb8541dc9bc154"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/mongo-identity-blocks-20261116",
+      "commit": {
+        "sha": "ed69117ed180510b1dcb6850bbd53621e6b27718",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/ed69117ed180510b1dcb6850bbd53621e6b27718"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/mtcnn-bounded-crop-batches-20261129",
+      "commit": {
+        "sha": "7ad73bb6d02dec71460f87b7ccdce034a77aa88d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7ad73bb6d02dec71460f87b7ccdce034a77aa88d"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/reuse-l2-embedding-arrays-20261127",
+      "commit": {
+        "sha": "bd289ffe9cd77e967af2fd05b9199bc79876283f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/bd289ffe9cd77e967af2fd05b9199bc79876283f"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/stop-yolo-nms-at-detection-limit",
+      "commit": {
+        "sha": "c2ced6f24242f5cbc95e09eeed094721764b3148",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/c2ced6f24242f5cbc95e09eeed094721764b3148"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/vectorize-minmax-embedding-normalization",
+      "commit": {
+        "sha": "74155a6efec2e3909464f0420828c7e8757a88e8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/74155a6efec2e3909464f0420828c7e8757a88e8"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/verify-face-batching-20261116",
+      "commit": {
+        "sha": "d934b37bd54a0c6d8b1b4556e08ce9f6dafb56e8",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/d934b37bd54a0c6d8b1b4556e08ce9f6dafb56e8"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/vgg-checkpoint-allocation-20261130b",
+      "commit": {
+        "sha": "e9b5644c1503097e603e488c85e5d28c311eed7d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e9b5644c1503097e603e488c85e5d28c311eed7d"
+      },
+      "protected": false
+    },
+    {
+      "name": "perf/vgg-descriptor-classifier-memory-20261129",
+      "commit": {
+        "sha": "f700f5fef31220384f12e86c09c2d92b66e98469",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/f700f5fef31220384f12e86c09c2d92b66e98469"
+      },
+      "protected": false
+    },
+    {
+      "name": "submission/forms-20261113-robotics",
+      "commit": {
+        "sha": "99eef181383ca85b4232921c7b761155ae5a9360",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/99eef181383ca85b4232921c7b761155ae5a9360"
+      },
+      "protected": false
+    },
+    {
+      "name": "test/milvus-optional-sdk",
+      "commit": {
+        "sha": "d6b5d9899d33367b953b7f59abb563683d466945",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/d6b5d9899d33367b953b7f59abb563683d466945"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/custom-metric-docs-20261001",
+      "commit": {
+        "sha": "7dbff373c67f85328bcb73c6907f16abcf753e2d",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/7dbff373c67f85328bcb73c6907f16abcf753e2d"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/gallery-detection-policy-20261116",
+      "commit": {
+        "sha": "69197bf4fea20e8b7fb6c4184915bdeb67e7e859",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/69197bf4fea20e8b7fb6c4184915bdeb67e7e859"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/gallery-pinecone-review-revisions-20261116",
+      "commit": {
+        "sha": "41d7e920bf550de2d663556f635037dd060fea2c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/41d7e920bf550de2d663556f635037dd060fea2c"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/mediapipe-compatibility-20261116",
+      "commit": {
+        "sha": "fcd6186e248dbb5b496c915d8b3e48b36c88394c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/fcd6186e248dbb5b496c915d8b3e48b36c88394c"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/mediapipe-concurrency-20261116",
+      "commit": {
+        "sha": "bf6ffa4a0adbc6eae12fad59f275935bc5aae766",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/bf6ffa4a0adbc6eae12fad59f275935bc5aae766"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/milvus-optional-sdk-20261001",
+      "commit": {
+        "sha": "542032cc6ae80fafeb7ffe7dcdd5544ebd086b71",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/542032cc6ae80fafeb7ffe7dcdd5544ebd086b71"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/milvus-registration-idempotence-20261116",
+      "commit": {
+        "sha": "caac6d03896a6d124e3ca731700ff4ac50b75ba1",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/caac6d03896a6d124e3ca731700ff4ac50b75ba1"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/milvus-registration-probe-20261116",
+      "commit": {
+        "sha": "3ab8fe30c93da4693b91538afc99d5b9b98c1c50",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/3ab8fe30c93da4693b91538afc99d5b9b98c1c50"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/oct3-milvus-gallery",
+      "commit": {
+        "sha": "1ecb78beb215e9529f49fc331c26719fe1274022",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/1ecb78beb215e9529f49fc331c26719fe1274022"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/oct3-minimal-correctness",
+      "commit": {
+        "sha": "f8a0846b716cc9c38884c3324ceb64876bd7cd2c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/f8a0846b716cc9c38884c3324ceb64876bd7cd2c"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/pr-follow-up-20260930",
+      "commit": {
+        "sha": "43bf29cc1f333748eaa54f363e5867b5edf6199e",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/43bf29cc1f333748eaa54f363e5867b5edf6199e"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-contribution-checkpoint",
+      "commit": {
+        "sha": "e91f0ff891e4627a765a101cb5b7e5e869542f71",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/e91f0ff891e4627a765a101cb5b7e5e869542f71"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-faiss-batched-queries",
+      "commit": {
+        "sha": "de74c87d3ba48f5cd302bb25e35ef738318279e7",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/de74c87d3ba48f5cd302bb25e35ef738318279e7"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-gallery-read-indexes",
+      "commit": {
+        "sha": "1e6ffadcdc7461e3611ab3bed4145d673c4221fa",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/1e6ffadcdc7461e3611ab3bed4145d673c4221fa"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-gallery-store-lifetime",
+      "commit": {
+        "sha": "103e7fc4814fbb07a16b6a58fbf82a18d57f1f08",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/103e7fc4814fbb07a16b6a58fbf82a18d57f1f08"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-mongo-counter-initialization",
+      "commit": {
+        "sha": "fa4edcb810efc45e4ef6e8127dc6ac6e262853a7",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/fa4edcb810efc45e4ef6e8127dc6ac6e262853a7"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-mongo-identity-blocks",
+      "commit": {
+        "sha": "d7056ae35e512366c041b2cee4bd99563f62f881",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/d7056ae35e512366c041b2cee4bd99563f62f881"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-mysql-index-transactions",
+      "commit": {
+        "sha": "cb12eeb437367cbad9d3023482dc251688c6f94a",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/cb12eeb437367cbad9d3023482dc251688c6f94a"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-mysql-uri-database",
+      "commit": {
+        "sha": "3799ae0314c61aaad9a8f11d56702b898fcb1a4c",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/3799ae0314c61aaad9a8f11d56702b898fcb1a4c"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-neo4j-search-lifetime",
+      "commit": {
+        "sha": "b80545d360ec39a9e32a8ad81c38c5aa4c63b583",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/b80545d360ec39a9e32a8ad81c38c5aa4c63b583"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-pgvector-decoder",
+      "commit": {
+        "sha": "c2ac361ebd8e328a4d32db859992af055d87d61f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/c2ac361ebd8e328a4d32db859992af055d87d61f"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-pgvector-dimensions",
+      "commit": {
+        "sha": "761b0abf6611e8d296f26ea5dbf9dfab30bbe3ea",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/761b0abf6611e8d296f26ea5dbf9dfab30bbe3ea"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-pinecone-client-lifetime",
+      "commit": {
+        "sha": "a75531e18a3d8586073e0ed7fd2e8d795a6d3488",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/a75531e18a3d8586073e0ed7fd2e8d795a6d3488"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-pinecone-listing-pages",
+      "commit": {
+        "sha": "042646713174bf58e2723eb9b1677f35ea5bf14e",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/042646713174bf58e2723eb9b1677f35ea5bf14e"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-postgres-cursor-transactions",
+      "commit": {
+        "sha": "942fe4899c8474121e1690264befd6c83c29e7dd",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/942fe4899c8474121e1690264befd6c83c29e7dd"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-registration-path-case",
+      "commit": {
+        "sha": "bd4558971b140fe269162b64a1929b09b131b19f",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/bd4558971b140fe269162b64a1929b09b131b19f"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-similarity-confidence",
+      "commit": {
+        "sha": "6ffd1983d44723e351825069d4e2502a37aa5999",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/6ffd1983d44723e351825069d4e2502a37aa5999"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-verify-face-batching",
+      "commit": {
+        "sha": "cc470be8ccc917d3a46c23b3ff8bdead84e8c0c6",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/cc470be8ccc917d3a46c23b3ff8bdead84e8c0c6"
+      },
+      "protected": false
+    },
+    {
+      "name": "validation/20261116-weight-get-authorization",
+      "commit": {
+        "sha": "579f9a5f6644bad5264ce364cc143336d4454063",
+        "url": "https://api.github.com/repos/Afloat16/deepface/commits/579f9a5f6644bad5264ce364cc143336d4454063"
+      },
+      "protected": false
+    }
+  ],
+  "open_author_prs": 9,
+  "effective_cap": 20,
+  "new_reserved_sources": 2,
+  "queries": [
+    {
+      "q": "repo:serengil/deepface is:pr \"mmap\"",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"assign\" \"weights\"",
+      "count": 2,
+      "unrelated_matches": [
+        1764,
+        1652
+      ]
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"load_model_weights\"",
+      "count": 1,
+      "matches": [
+        1624
+      ]
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"meta\" \"pytorch\"",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"load_state_dict\" \"assign\"",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"checkpoint\" \"memory\"",
+      "count": 1,
+      "matches": [
+        1771
+      ]
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"random\" \"initialization\"",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"VGG\" \"meta\"",
+      "count": 0
+    },
+    {
+      "q": "repo:serengil/deepface is:pr \"ArcFace\" \"meta\"",
+      "count": 0
+    }
+  ],
+  "related_reviewed": [
+    {
+      "url": "https://github.com/serengil/deepface/pull/1624",
+      "reason": "Initial PyTorch backend plus all issue/review comments; no proposed meta/assignment initialization path found."
+    },
+    {
+      "url": "https://github.com/serengil/deepface/pull/1624#discussion_r4024413100",
+      "reason": "Requests clearing unused fc8 after checkpoint load; a different lifetime change."
+    },
+    {
+      "url": "https://github.com/serengil/deepface/pull/1771",
+      "reason": "Own pending fc8 deletion. This item keeps classifier and entire model state, and removes redundant initialization/copy before inference."
+    },
+    {
+      "url": "https://github.com/serengil/deepface/pull/1773",
+      "reason": "Own pending representation-input release; this item does not modify representation.py or face input retention."
+    }
+  ],
+  "policy": {
+    "path": ".github/pull_request_template.md",
+    "forced_attribution": false,
+    "stricter_open_cap_found": false
+  }
+}
+
