@@ -189,37 +189,27 @@ class CenterFace:
         y2 = boxes[:, 3]
         areas = (x2 - x1 + 1) * (y2 - y1 + 1)
         order = np.argsort(scores)[::-1]
-        num_detections = boxes.shape[0]
-        suppressed = np.zeros((num_detections,), dtype=bool)
+        # NumPy 1.x promotes a float32 scalar plus 1 to float64; NumPy 2.x
+        # retains float32. Preserve the scalar loop's arithmetic in both.
+        extent_dtype = np.asarray(boxes.dtype.type(0) + 1).dtype
 
-        keep = []
-        for _i in range(num_detections):
-            i = order[_i]
-            if suppressed[i]:
-                continue
+        keep: List[int] = []
+        while order.size:
+            i = int(order[0])
             keep.append(i)
-
-            ix1 = x1[i]
-            iy1 = y1[i]
-            ix2 = x2[i]
-            iy2 = y2[i]
-            iarea = areas[i]
-
-            for _j in range(_i + 1, num_detections):
-                j = order[_j]
-                if suppressed[j]:
-                    continue
-
-                xx1 = max(ix1, x1[j])
-                yy1 = max(iy1, y1[j])
-                xx2 = min(ix2, x2[j])
-                yy2 = min(iy2, y2[j])
-                w = max(0, xx2 - xx1 + 1)
-                h = max(0, yy2 - yy1 + 1)
-
-                inter = w * h
-                ovr = inter / (iarea + areas[j] - inter)
-                if ovr >= nms_thresh:
-                    suppressed[j] = True
+            remaining = order[1:]
+            # Ordered comparisons also retain Python min/max's behavior when
+            # an unexpected model coordinate is NaN.
+            left = np.where(x1[remaining] > x1[i], x1[remaining], x1[i])
+            top = np.where(y1[remaining] > y1[i], y1[remaining], y1[i])
+            right = np.where(x2[remaining] < x2[i], x2[remaining], x2[i])
+            bottom = np.where(y2[remaining] < y2[i], y2[remaining], y2[i])
+            widths = np.fmax(0, (right - left).astype(extent_dtype, copy=False) + 1)
+            heights = np.fmax(0, (bottom - top).astype(extent_dtype, copy=False) + 1)
+            inter = widths * heights
+            overlap = inter / (areas[i] + areas[remaining] - inter)
+            # Keep the original inclusive threshold and score-tie ordering.
+            # Work with one row of overlaps, without an N-by-N matrix.
+            order = remaining[~(overlap >= nms_thresh)]
 
         return keep
