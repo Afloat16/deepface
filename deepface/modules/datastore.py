@@ -1048,18 +1048,15 @@ def __build_index(
     toc = time.time()
     logger.info(f"Added {len(vectors)} embeddings to index in {toc - tic:.2f} seconds.")
 
-    index_path = os.path.join(
-        tempfile.gettempdir(), f"{model_name}_{detector_backend}_{align}_{l2_normalize}.faiss"
-    )
+    with tempfile.TemporaryDirectory(prefix="deepface-faiss-") as index_dir:
+        index_path = os.path.join(index_dir, "index.faiss")
+        tic = time.time()
+        faiss.write_index(index, index_path)
+        toc = time.time()
+        logger.info(f"Saved index to disk in {toc - tic:.2f} seconds")
 
-    # now create index from scratch, then think how to load an index and add new vectors to it
-    tic = time.time()
-    faiss.write_index(index, index_path)
-    toc = time.time()
-    logger.info(f"Saved index to disk in {toc - tic:.2f} seconds")
-
-    with open(index_path, "rb") as f:
-        index_data = f.read()
+        with open(index_path, "rb") as f:
+            index_data = f.read()
 
     tic = time.time()
     db_client.upsert_embeddings_index(
@@ -1071,10 +1068,6 @@ def __build_index(
     )
     toc = time.time()
     logger.info(f"Upserted index to database in {toc - tic:.2f} seconds.")
-
-    # clean up temp file
-    if os.path.exists(index_path):
-        os.remove(index_path)
 
 
 def __get_embeddings(
