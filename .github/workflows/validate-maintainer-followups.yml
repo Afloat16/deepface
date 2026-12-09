@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   validate:
     name: PR ${{ matrix.pr }} exact rebased source
@@ -30,6 +34,7 @@ jobs:
       SOURCE_SHA: ${{ matrix.source }}
       SOURCE_TREE: ${{ matrix.tree }}
       MASTER_SHA: b46ae9efb5bf3ea797fce140a819b2068bbc39df
+      PR_NUMBER: ${{ matrix.pr }}
       PRODUCTION_FILE: ${{ matrix.production }}
       TEST_FILE: ${{ matrix.test }}
       DEEPFACE_BACKEND_ENGINE: onnx
@@ -70,6 +75,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install pylint==2.15.10 mypy==1.14.1 black pytest
           python -m pip install '.[api]'
+          python -m pip freeze > "$RUNNER_TEMP/deepface-environment.txt"
+      - name: Install FAISS for the existing SQLite integration test
+        if: matrix.pr == 1778
+        run: |
+          python -m pip install faiss-cpu
           python -m pip freeze > "$RUNNER_TEMP/deepface-environment.txt"
       - name: Verify imports come from the immutable checkout
         run: |
@@ -150,6 +160,28 @@ jobs:
             tests/unit/test_sqlite_face_buffers.py \
             tests/unit/test_sqlite_database.py \
             --junitxml="$RUNNER_TEMP/deepface-tests.xml" 2>&1 | tee "$RUNNER_TEMP/deepface-tests.txt"
+      - name: Verify exact positive-suite counts and no failures or skips
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          expected = {"1781": 70, "1778": 20}[os.environ["PR_NUMBER"]]
+          cases = ET.parse(Path(os.environ["RUNNER_TEMP"]) / "deepface-tests.xml").findall(".//testcase")
+          assert len(cases) == expected, (len(cases), expected)
+          assert all(
+              case.find(kind) is None
+              for case in cases
+              for kind in ("failure", "error", "skipped")
+          ), [(case.attrib["name"], [child.tag for child in case]) for case in cases]
+          receipt = {"source": os.environ["SOURCE_SHA"], "passed": len(cases),
+                     "failed": 0, "errors": 0, "skipped": 0,
+                     "cases": [case.attrib["name"] for case in cases]}
+          (Path(os.environ["RUNNER_TEMP"]) / "deepface-suite-receipt.json").write_text(json.dumps(receipt, indent=2))
+          print(json.dumps(receipt))
+          PY
       - name: Verify final production source and index identity
         if: always()
         run: |
@@ -168,6 +200,7 @@ jobs:
             ${{ runner.temp }}/deepface-lint.txt
             ${{ runner.temp }}/deepface-tests.xml
             ${{ runner.temp }}/deepface-tests.txt
+            ${{ runner.temp }}/deepface-suite-receipt.json
             ${{ runner.temp }}/yunet-master-tests.xml
             ${{ runner.temp }}/yunet-master-tests.txt
             ${{ runner.temp }}/yunet-master-receipt.json
