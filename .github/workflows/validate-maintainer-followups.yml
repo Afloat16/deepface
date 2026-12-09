@@ -1,0 +1,170 @@
+name: Validate DeepFace maintainer follow-ups
+
+on:
+  push:
+    branches:
+      - validate/deepface-maintainer-followups-20261209
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: PR ${{ matrix.pr }} exact rebased source
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pr: 1781
+            source: 15bdc4e1770e5ea42a13ec1ab03ef71b8d1797bc
+            tree: 802bdf384aad82389f07c8aa318ae95a71b483e8
+            production: deepface/models/face_detection/onnx/YuNet.py
+            test: tests/unit/test_yunet_border_crops.py
+          - pr: 1778
+            source: c213e2c4d13a71250c7b58ce5169c81ce7d48b13
+            tree: 229586a0913e8bf391f7078e3c38a21d9b4b9c77
+            production: deepface/modules/database/sqlite.py
+            test: tests/unit/test_sqlite_face_buffers.py
+    env:
+      SOURCE_SHA: ${{ matrix.source }}
+      SOURCE_TREE: ${{ matrix.tree }}
+      MASTER_SHA: b46ae9efb5bf3ea797fce140a819b2068bbc39df
+      PRODUCTION_FILE: ${{ matrix.production }}
+      TEST_FILE: ${{ matrix.test }}
+      DEEPFACE_BACKEND_ENGINE: onnx
+    steps:
+      - name: Checkout exact rebased production source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.source }}
+          fetch-depth: 0
+      - name: Verify immutable source, one parent, and two-file PR scope
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          assert git("rev-parse", "HEAD") == os.environ["SOURCE_SHA"]
+          assert git("rev-parse", "HEAD^{tree}") == os.environ["SOURCE_TREE"]
+          assert git("show", "-s", "--format=%P", "HEAD") == os.environ["MASTER_SHA"]
+          expected = sorted([os.environ["PRODUCTION_FILE"], os.environ["TEST_FILE"]])
+          assert sorted(git("diff", "--name-only", os.environ["MASTER_SHA"], "HEAD").splitlines()) == expected
+          assert git("show", "-s", "--format=%an <%ae>", "HEAD") == "Afloat <ShuffleMonkey@163.com>"
+          print({"source": os.environ["SOURCE_SHA"], "tree": os.environ["SOURCE_TREE"],
+                 "parent": os.environ["MASTER_SHA"], "files": expected})
+          PY
+          git diff --check "$MASTER_SHA" HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Install repository API environment and CI-pinned lint tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pylint==2.15.10 mypy==1.14.1 black pytest
+          python -m pip install '.[api]'
+          python -m pip freeze > "$RUNNER_TEMP/deepface-environment.txt"
+      - name: Verify imports come from the immutable checkout
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import deepface
+          assert Path(deepface.__file__).resolve() == Path("deepface/__init__.py").resolve()
+          print(deepface.__file__)
+          PY
+      - name: Run complete repository lint gate
+        run: make lint 2>&1 | tee "$RUNNER_TEMP/deepface-lint.txt"
+      - name: Check retained test formatting
+        run: python -m black --check --line-length 100 "$TEST_FILE"
+      - name: Run YuNet and shared extraction regressions
+        if: matrix.pr == 1781
+        run: |
+          python -m pytest -q \
+            tests/unit/test_yunet_border_crops.py \
+            tests/unit/test_yunet_empty_nms.py \
+            tests/unit/test_face_crop_bounds.py \
+            tests/unit/test_landmark_sanitization.py \
+            --junitxml="$RUNNER_TEMP/deepface-tests.xml" 2>&1 | tee "$RUNNER_TEMP/deepface-tests.txt"
+      - name: Confirm original master clamp against the unchanged YuNet tests
+        if: matrix.pr == 1781
+        run: |
+          python - <<'PY'
+          import collections
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tempfile
+          import xml.etree.ElementTree as ET
+
+          root = Path.cwd()
+          baseline = Path(tempfile.mkdtemp(prefix="yunet-master-", dir=os.environ["RUNNER_TEMP"]))
+          test_path = "tests/unit/test_yunet_border_crops.py"
+          tests = subprocess.check_output(["git", "show", "HEAD:" + test_path])
+          expected_blob = "173180c07f4bb71bd3f4dd03a07cfcfcd0b50bf3"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD:" + test_path], text=True).strip() == expected_blob
+          subprocess.run(["git", "worktree", "add", "--detach", str(baseline), os.environ["MASTER_SHA"]], check=True)
+          try:
+              assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=baseline, text=True).strip() == os.environ["MASTER_SHA"]
+              (baseline / test_path).write_bytes(tests)
+              env = dict(os.environ, PYTHONPATH=str(baseline))
+              xml_path = Path(os.environ["RUNNER_TEMP"]) / "yunet-master-tests.xml"
+              result = subprocess.run(
+                  [sys.executable, "-m", "pytest", "-q", test_path, "--junitxml=" + str(xml_path)],
+                  cwd=baseline, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+              )
+              (Path(os.environ["RUNNER_TEMP"]) / "yunet-master-tests.txt").write_text(result.stdout)
+              print(result.stdout)
+              assert result.returncode == 1, result.returncode
+              cases = ET.parse(xml_path).findall(".//testcase")
+              assert len(cases) == 19, len(cases)
+              assert not any(case.find("error") is not None or case.find("skipped") is not None for case in cases)
+              failures = [case for case in cases if case.find("failure") is not None]
+              assert len(failures) == 10, len(failures)
+              groups = collections.Counter(case.attrib["name"].split("[")[0] for case in failures)
+              assert groups == {
+                  "test_yunet_crops_intersect_original_image": 8,
+                  "test_yunet_empty_intersection_does_not_create_a_face": 2,
+              }, groups
+              assert all("AssertionError" in case.find("failure").attrib.get("message", "") for case in failures)
+              receipt = {"master": os.environ["MASTER_SHA"], "test_blob": expected_blob,
+                         "failed": len(failures), "passed": len(cases) - len(failures),
+                         "cases": [{"name": case.attrib["name"], "passed": case.find("failure") is None} for case in cases]}
+              (Path(os.environ["RUNNER_TEMP"]) / "yunet-master-receipt.json").write_text(json.dumps(receipt, indent=2))
+              print(json.dumps(receipt))
+          finally:
+              subprocess.run(["git", "worktree", "remove", "--force", str(baseline)], cwd=root, check=True)
+          PY
+      - name: Run SQLite persistence, lifetime, conversion, and transaction tests
+        if: matrix.pr == 1778
+        run: |
+          python -m pytest -q \
+            tests/unit/test_sqlite_face_buffers.py \
+            tests/unit/test_sqlite_database.py \
+            --junitxml="$RUNNER_TEMP/deepface-tests.xml" 2>&1 | tee "$RUNNER_TEMP/deepface-tests.txt"
+      - name: Verify final production source and index identity
+        if: always()
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          git diff --exit-code
+          git diff --cached --exit-code
+          git diff --check "$MASTER_SHA" HEAD
+      - name: Upload exact-source validation receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepface-pr-${{ matrix.pr }}-receipts
+          path: |
+            ${{ runner.temp }}/deepface-environment.txt
+            ${{ runner.temp }}/deepface-lint.txt
+            ${{ runner.temp }}/deepface-tests.xml
+            ${{ runner.temp }}/deepface-tests.txt
+            ${{ runner.temp }}/yunet-master-tests.xml
+            ${{ runner.temp }}/yunet-master-tests.txt
+            ${{ runner.temp }}/yunet-master-receipt.json
